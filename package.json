@@ -1,0 +1,9 @@
+{
+  "name": "unilens-agent",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "lint": "pnpm --filter api lint"
+  }
+}

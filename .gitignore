@@ -1,0 +1,8 @@
+*.local.md
+node_modules
+dist
+.env
+.env.local
+*.log
+.turbo
+generated
