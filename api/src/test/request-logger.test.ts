@@ -18,6 +18,32 @@ describe("request logger middleware", () => {
       logger: { info: mockInfo, error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
     }));
 
+    vi.doMock("../lib/config.js", () => ({
+      config: {
+        REDIS_URL: "redis://localhost:6379",
+        ENVIO_GRAPHQL_URL: "https://test.example.com/graphql",
+        ENVIO_API_TOKEN: "token",
+        ETHEREUM_RPC_URL: "https://eth.example.com",
+        TEMPO_RECIPIENT_ADDRESS: "0x1234",
+        PORT: 3000,
+      },
+    }));
+
+    vi.doMock("../cache/redis.js", () => ({
+      createRedisClient: () => ({
+        ping: vi.fn().mockResolvedValue("PONG"),
+        get: vi.fn(),
+        set: vi.fn(),
+        disconnect: vi.fn(),
+      }),
+    }));
+
+    vi.doMock("../services/envio.js", () => ({
+      createEnvioClient: () => ({
+        ping: vi.fn().mockResolvedValue(true),
+      }),
+    }));
+
     const { default: app } = await import("../index.js");
 
     await app.request("/health");
